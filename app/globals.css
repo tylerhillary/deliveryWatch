@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #061521;
+  --panel: rgba(11, 31, 51, 0.74);
+  --panel-strong: rgba(11, 31, 51, 0.92);
+  --foreground: #e2e8f0;
+  --muted: #94a3b8;
+  --line: rgba(148, 163, 184, 0.14);
+  --success: #2f8f6b;
+  --success-soft: rgba(73, 184, 138, 0.14);
+  --accent: #1f6ea5;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--foreground);
+  background-color: var(--background);
+  background-image:
+    radial-gradient(circle at top left, rgba(31, 110, 165, 0.2), transparent 28%),
+    radial-gradient(circle at 85% 15%, rgba(47, 143, 107, 0.18), transparent 24%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.015), rgba(255, 255, 255, 0));
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 92%);
+}
+
+* {
+  border-color: var(--line);
+}
+
+::selection {
+  background: rgba(73, 184, 138, 0.3);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #061521;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 9999px;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-3xl border border-white/10 bg-white/5 shadow-card backdrop-blur-xl;
+  }
+
+  .panel-strong {
+    @apply rounded-3xl border border-white/10 bg-brand-900/80 shadow-card backdrop-blur-xl;
+  }
+
+  .section-heading {
+    @apply font-display text-3xl uppercase tracking-[0.18em] text-slate-50 md:text-4xl;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.32em] text-success-400;
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center rounded-2xl bg-success-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-success-400 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-success-400;
+  }
+
+  .button-secondary {
+    @apply inline-flex items-center justify-center rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-success-400/40 hover:bg-white/10 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-success-400;
+  }
+
+  .field-base {
+    @apply w-full rounded-2xl border border-white/10 bg-brand-950/70 px-4 py-3 text-sm text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-success-400 focus:ring-2 focus:ring-success-500/30;
+  }
+
+  .table-header-button {
+    @apply inline-flex items-center gap-2 text-left text-xs font-semibold uppercase tracking-[0.2em] text-slate-400 transition hover:text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-success-400;
+  }
+}
